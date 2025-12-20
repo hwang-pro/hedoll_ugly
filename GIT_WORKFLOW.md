@@ -126,3 +126,10 @@ git merge master
 - 작업 전에 항상 `git pull origin master`로 최신 버전을 받으세요
 - 충돌이 발생하면 해결 후 커밋하세요
 
+
+
+
+
+
+
+

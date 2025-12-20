@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고객목록 - ERP 관리자</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 왼쪽 사이드바 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">ERP System</div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/" class="nav-item">
+                    <span class="nav-text">홈</span>
+                </a>
+                <a href="/production.html" class="nav-item">
+                    <span class="nav-text">생산 관리</span>
+                </a>
+                <a href="/sales.html" class="nav-item">
+                    <span class="nav-text">판매/출하</span>
+                </a>
+                <a href="/purchases.html" class="nav-item">
+                    <span class="nav-text">구매/자재</span>
+                </a>
+                <a href="/inventory.html" class="nav-item">
+                    <span class="nav-text">재고 관리</span>
+                </a>
+                <a href="/analytics.html" class="nav-item">
+                    <span class="nav-text">통계 분석</span>
+                </a>
+                <a href="/customers.html" class="nav-item active">
+                    <span class="nav-text">고객목록</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <main class="main-content">
+            <!-- 상단 헤더 -->
+            <header class="top-header">
+                <div class="header-left">
+                    <div class="search-box">
+                        <input type="text" id="customer-search" placeholder="고객명, 코드, 업종 검색..." />
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="notification-icon" id="notification-btn">
+                        <span class="notification-emoji"></span>
+                        <span class="notification-badge">3</span>
+                        <div class="notification-dropdown" id="notification-dropdown">
+                            <div class="dropdown-item">새로운 작업지시가 등록되었습니다</div>
+                            <div class="dropdown-item">납기 임박 작업지시가 있습니다</div>
+                            <div class="dropdown-item">재고 부족 알림</div>
+                        </div>
+                    </div>
+                    <div class="user-profile" id="user-profile-btn">
+                        <span class="user-name">관리자</span>
+                        <span class="dropdown-icon">▼</span>
+                        <div class="user-dropdown" id="user-dropdown">
+                            <div class="dropdown-item">프로필</div>
+                            <div class="dropdown-item">설정</div>
+                            <div class="dropdown-divider"></div>
+                            <div class="dropdown-item">로그아웃</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 페이지 제목 -->
+            <div class="page-title-section">
+                <h2>고객목록</h2>
+                <button class="btn-primary" id="export-customers-btn">
+                    데이터 내보내기
+                </button>
+            </div>
+
+            <!-- 고객 목록 테이블 -->
+            <div class="list-details-panel">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    고객 코드
+                                    <span class="sort-icon">⇅</span>
+                                </th>
+                                <th>
+                                    고객명
+                                    <span class="sort-icon">⇅</span>
+                                </th>
+                                <th>
+                                    업종
+                                    <span class="sort-icon">⇅</span>
+                                </th>
+                                <th>
+                                    국가
+                                    <span class="sort-icon">⇅</span>
+                                </th>
+                                <th>
+                                    등록일
+                                    <span class="sort-icon">⇅</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="customers-table-body">
+                            <!-- 동적으로 생성 -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-footer">
+                    <div class="pagination-info">
+                        <span>전체 <strong id="total-count">0</strong>개</span>
+                    </div>
+                    <div class="pagination-controls">
+                        <button class="page-btn" id="prev-page">◀</button>
+                        <span class="page-info">
+                            <span id="current-page">1</span> / <span id="total-pages">1</span>
+                        </span>
+                        <button class="page-btn" id="next-page">▶</button>
+                    </div>
+                    <div class="view-controls">
+                        <button class="btn-refresh" title="새로고침" id="refresh-btn"></button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 고객 상세 정보 모달 -->
+    <div id="customer-detail-modal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2>고객 상세 정보</h2>
+                <button class="modal-close-btn" id="close-modal-btn">×</button>
+            </div>
+            <div class="modal-body" id="customer-detail-content">
+                <!-- 동적으로 생성 -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/dropdown.js"></script>
+    <script src="/js/customers.js"></script>
+</body>
+</html>

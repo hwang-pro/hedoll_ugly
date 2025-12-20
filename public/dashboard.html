@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP 관리자 대시보드</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 왼쪽 사이드바 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">🏭 ERP System</div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/dashboard.html" class="nav-item active">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">홈</span>
+                </a>
+                <a href="/" class="nav-item">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">작업지시 관리</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📦</span>
+                    <span class="nav-text">자재 관리</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">재고 관리</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">🏭</span>
+                    <span class="nav-text">생산 관리</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-text">통계 분석</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">설정</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <main class="main-content">
+            <!-- 상단 헤더 -->
+            <header class="top-header">
+                <div class="header-left">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Search" />
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="notification-icon">
+                        🔔
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="user-profile">
+                        <div class="user-avatar">👤</div>
+                        <span class="user-name">관리자</span>
+                        <span class="dropdown-icon">▼</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 필터 탭 -->
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="category">카테고리</button>
+                <button class="filter-tab" data-filter="status">상태</button>
+                <button class="filter-tab" data-filter="priority">우선순위</button>
+                <button class="filter-tab" data-filter="date">기간</button>
+            </div>
+
+            <!-- 전체 통계 카드 -->
+            <div class="total-stat-card">
+                <div class="total-stat-content">
+                    <div class="total-stat-label">전체 작업지시 수</div>
+                    <div class="total-stat-value" id="total-work-orders">0</div>
+                    <div class="total-stat-change" id="total-stat-change">
+                        <span class="change-value">0%</span>
+                        <span class="change-arrow">↑</span>
+                    </div>
+                </div>
+                <div class="total-stat-illustration">
+                    <div class="illustration-icon">📊</div>
+                </div>
+            </div>
+
+            <!-- 카테고리별 요약 카드 -->
+            <div class="category-cards">
+                <div class="category-card">
+                    <div class="category-icon" style="background: #fee2e2; color: #991b1b;">⏳</div>
+                    <div class="category-info">
+                        <div class="category-value" id="category-pending">0</div>
+                        <div class="category-label">대기</div>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon" style="background: #dbeafe; color: #1e40af;">⚙️</div>
+                    <div class="category-info">
+                        <div class="category-value" id="category-processing">0</div>
+                        <div class="category-label">진행중</div>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon" style="background: #d1fae5; color: #065f46;">✅</div>
+                    <div class="category-info">
+                        <div class="category-value" id="category-completed">0</div>
+                        <div class="category-label">완료</div>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon" style="background: #fef3c7; color: #92400e;">📦</div>
+                    <div class="category-info">
+                        <div class="category-value" id="category-inventory">0</div>
+                        <div class="category-label">자재 재고</div>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon" style="background: #e0e7ff; color: #4338ca;">🏭</div>
+                    <div class="category-info">
+                        <div class="category-value" id="category-production">0</div>
+                        <div class="category-label">생산 라인</div>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon" style="background: #fce7f3; color: #9f1239;">⚠️</div>
+                    <div class="category-info">
+                        <div class="category-value" id="category-alerts">0</div>
+                        <div class="category-label">알림</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 상세 목록 -->
+            <div class="list-details-panel">
+                <div class="panel-header">
+                    <h3>상세 목록</h3>
+                    <button class="export-btn">
+                        <span>📥</span>
+                        데이터 내보내기
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    작업지시 번호
+                                    <span class="sort-icon">⇅</span>
+                                </th>
+                                <th>
+                                    제품명
+                                    <span class="sort-icon">⇅</span>
+                                </th>
+                                <th>
+                                    수량
+                                    <span class="sort-icon">⇅</span>
+                                </th>
+                                <th>
+                                    상태
+                                    <span class="sort-icon">⇅</span>
+                                </th>
+                                <th>
+                                    우선순위
+                                    <span class="sort-icon">⇅</span>
+                                </th>
+                                <th>
+                                    라인
+                                    <span class="sort-icon">⇅</span>
+                                </th>
+                                <th>
+                                    마감일
+                                    <span class="sort-icon">⇅</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="details-table-body">
+                            <!-- 동적으로 생성 -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-footer">
+                    <div class="pagination-info">
+                        <span>전체 <strong id="total-count">0</strong>개</span>
+                    </div>
+                    <div class="pagination-controls">
+                        <button class="page-btn" id="prev-page">◀</button>
+                        <span class="page-info">
+                            <span id="current-page">1</span> / <span id="total-pages">1</span>
+                        </span>
+                        <button class="page-btn" id="next-page">▶</button>
+                    </div>
+                    <div class="view-controls">
+                        <button class="view-btn" title="전체화면">⛶</button>
+                        <button class="view-btn" title="새로고침">🔄</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>
