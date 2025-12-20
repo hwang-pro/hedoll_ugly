@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP 관리자 대시보드</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 왼쪽 사이드바 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">ERP System</div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/" class="nav-item active">
+                    <span class="nav-text">홈</span>
+                </a>
+                <a href="/production.html" class="nav-item">
+                    <span class="nav-text">생산 관리</span>
+                </a>
+                <a href="/sales.html" class="nav-item">
+                    <span class="nav-text">판매/출하</span>
+                </a>
+                <a href="/purchases.html" class="nav-item">
+                    <span class="nav-text">구매/자재</span>
+                </a>
+                <a href="/inventory.html" class="nav-item">
+                    <span class="nav-text">재고 관리</span>
+                </a>
+                <a href="/analytics.html" class="nav-item">
+                    <span class="nav-text">통계 분석</span>
+                </a>
+                <a href="/customers.html" class="nav-item">
+                    <span class="nav-text">고객목록</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <main class="main-content">
+            <!-- 상단 헤더 -->
+            <header class="top-header">
+                <div class="header-left">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search" />
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="notification-icon" id="notification-btn">
+                        <span class="notification-emoji"></span>
+                        <span class="notification-badge">3</span>
+                        <div class="notification-dropdown" id="notification-dropdown">
+                            <div class="dropdown-item">새로운 작업지시가 등록되었습니다</div>
+                            <div class="dropdown-item">납기 임박 작업지시가 있습니다</div>
+                            <div class="dropdown-item">재고 부족 알림</div>
+                        </div>
+                    </div>
+                    <div class="user-profile" id="user-profile-btn">
+                        <span class="user-name">관리자</span>
+                        <span class="dropdown-icon">▼</span>
+                        <div class="user-dropdown" id="user-dropdown">
+                            <div class="dropdown-item">프로필</div>
+                            <div class="dropdown-item">설정</div>
+                            <div class="dropdown-divider"></div>
+                            <div class="dropdown-item">로그아웃</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 통계 카드 영역 -->
+            <div class="stats-container">
+                <!-- 전체 통계 카드 (왼쪽) -->
+                <div class="total-stat-card">
+                    <div class="total-stat-content">
+                        <div class="total-stat-label">전체 작업지시 수</div>
+                        <div class="total-stat-value" id="total-work-orders">0</div>
+                        <div class="total-stat-change" id="total-stat-change">
+                            <span class="change-value">0%</span>
+                            <span class="change-arrow">↑</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 카테고리별 요약 카드 (오른쪽, 2열) -->
+                <div class="category-cards">
+                    <div class="category-card">
+                        <div class="category-icon" style="background: #fee2e2; color: #991b1b;"></div>
+                        <div class="category-info">
+                            <div class="category-value" id="category-pending">0</div>
+                            <div class="category-label">대기</div>
+                        </div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon" style="background: #dbeafe; color: #1e40af;"></div>
+                        <div class="category-info">
+                            <div class="category-value" id="category-processing">0</div>
+                            <div class="category-label">진행중</div>
+                        </div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon" style="background: #d1fae5; color: #065f46;"></div>
+                        <div class="category-info">
+                            <div class="category-value" id="category-completed">0</div>
+                            <div class="category-label">완료</div>
+                        </div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon" style="background: #fef3c7; color: #92400e;"></div>
+                        <div class="category-info">
+                            <div class="category-value" id="category-inventory">0</div>
+                            <div class="category-label">자재 재고</div>
+                        </div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon" style="background: #e0e7ff; color: #4338ca;"></div>
+                        <div class="category-info">
+                            <div class="category-value" id="category-production">0</div>
+                            <div class="category-label">생산 라인</div>
+                        </div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon" style="background: #fce7f3; color: #9f1239;"></div>
+                        <div class="category-info">
+                            <div class="category-value" id="category-alerts">0</div>
+                            <div class="category-label">알림</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 모든 그래프 영역 -->
+            <div class="charts-grid">
+                <!-- 작업지시 상태별 차트 -->
+                <div class="chart-panel">
+                    <div class="panel-header">
+                        <h3>작업지시 상태별 현황</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chart-work-order-status"></canvas>
+                    </div>
+                </div>
+
+                <!-- 출하 상태별 차트 -->
+                <div class="chart-panel">
+                    <div class="panel-header">
+                        <h3>출하 상태별 현황</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chart-shipment-status"></canvas>
+                    </div>
+                </div>
+                <!-- 납기 준수율 -->
+                <div class="metric-panel">
+                    <div class="panel-header">
+                        <h3>납기 준수율</h3>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-value" id="metric-compliance">0%</div>
+                        <div class="metric-description">(준수 / 전체)</div>
+                        <div class="chart-with-legend">
+                            <div class="donut-chart-container">
+                                <canvas id="chart-compliance"></canvas>
+                            </div>
+                            <div class="chart-legend" id="legend-compliance"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 전체 재고 현황 -->
+                <div class="metric-panel">
+                    <div class="panel-header">
+                        <h3>전체 재고 현황</h3>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-value" id="metric-total-inventory">0</div>
+                        <div class="metric-description">(창고 / 라인)</div>
+                        <div class="chart-with-legend">
+                            <div class="donut-chart-container">
+                                <canvas id="chart-total-inventory"></canvas>
+                            </div>
+                            <div class="chart-legend" id="legend-total-inventory"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 창고별 재고 현황 -->
+                <div class="metric-panel">
+                    <div class="panel-header">
+                        <h3>창고별 재고 현황</h3>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-value" id="metric-warehouse-count">0</div>
+                        <div class="metric-description">(창고 수)</div>
+                        <div class="chart-with-legend">
+                            <div class="donut-chart-container">
+                                <canvas id="chart-warehouse-inventory"></canvas>
+                            </div>
+                            <div class="chart-legend" id="legend-warehouse-inventory"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/dropdown.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

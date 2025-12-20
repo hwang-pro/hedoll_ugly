@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>창고목록 - ERP 관리자</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 왼쪽 사이드바 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">ERP System</div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/" class="nav-item">
+                    <span class="nav-text">홈</span>
+                </a>
+                <a href="/production.html" class="nav-item">
+                    <span class="nav-text">생산 관리</span>
+                </a>
+                <a href="/sales.html" class="nav-item">
+                    <span class="nav-text">판매/출하</span>
+                </a>
+                <a href="/purchases.html" class="nav-item">
+                    <span class="nav-text">구매/자재</span>
+                </a>
+                <a href="/inventory.html" class="nav-item">
+                    <span class="nav-text">재고 관리</span>
+                </a>
+                <a href="/analytics.html" class="nav-item">
+                    <span class="nav-text">통계 분석</span>
+                </a>
+                <a href="/customers.html" class="nav-item">
+                    <span class="nav-text">고객목록</span>
+                </a>
+                <a href="/warehouses.html" class="nav-item active">
+                    <span class="nav-text">창고목록</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <main class="main-content">
+            <!-- 상단 헤더 -->
+            <header class="top-header">
+                <div class="header-left">
+                    <div class="search-box">
+                        <input type="text" id="warehouse-search" placeholder="창고명, 코드 검색..." />
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="notification-icon">
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="user-profile">
+                        <span class="user-name">관리자</span>
+                        <span class="dropdown-icon">▼</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 페이지 제목 -->
+            <div class="page-title-section">
+                <h2>창고목록</h2>
+            </div>
+
+            <!-- 창고 목록 카드 그리드 -->
+            <div class="warehouse-grid" id="warehouse-grid">
+                <!-- 동적으로 생성 -->
+            </div>
+        </main>
+    </div>
+
+    <!-- 창고 재고 현황 모달 -->
+    <div id="warehouse-inventory-modal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 id="warehouse-modal-title">창고 재고 현황</h2>
+                <button class="modal-close-btn" id="close-warehouse-modal-btn">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>자재 코드</th>
+                                <th>자재명</th>
+                                <th>재고 수량</th>
+                            </tr>
+                        </thead>
+                        <tbody id="warehouse-inventory-table-body">
+                            <!-- 동적으로 생성 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/warehouses.js"></script>
+</body>
+</html>
+
